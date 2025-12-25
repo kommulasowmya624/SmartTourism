@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Tourist | Safety Monitoring & Incident Response</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #7209b7;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --warning: #f9c74f;
+            --danger: #f94144;
+            --dark: #14213d;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --gradient: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+            --gradient-accent: linear-gradient(135deg, #f9c74f 0%, #f72585 100%);
+            --gradient-success: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%);
+            --blockchain: #00d09c;
+            --iot: #ff6b35;
+            --police: #3a56d4;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            background: var(--gradient);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--gray);
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.8rem;
+            background: var(--gradient);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .logo i {
+            margin-right: 12px;
+            font-size: 2rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 32px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 3px;
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .language-selector {
+            display: flex;
+            align-items: center;
+            margin-left: 20px;
+        }
+        
+        .language-selector select {
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            background: white;
+            font-size: 0.9rem;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 14px 32px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn i {
+            margin-left: 8px;
+        }
+        
+        .btn-accent {
+            background: var(--gradient-accent);
+            box-shadow: 0 4px 15px rgba(249, 199, 79, 0.2);
+        }
+        
+        .btn-accent:hover {
+            box-shadow: 0 8px 20px rgba(249, 199, 79, 0.3);
+        }
+        
+        .btn-success {
+            background: var(--gradient-success);
+            box-shadow: 0 4px 15px rgba(76, 201, 240, 0.2);
+        }
+        
+        .btn-success:hover {
+            box-shadow: 0 8px 20px rgba(76, 201, 240, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-blockchain {
+            background: linear-gradient(135deg, var(--blockchain) 0%, #00a884 100%);
+            box-shadow: 0 4px 15px rgba(0, 208, 156, 0.2);
+        }
+        
+        .btn-iot {
+            background: linear-gradient(135deg, var(--iot) 0%, #ff4500 100%);
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.2);
+        }
+        
+        .btn-police {
+            background: linear-gradient(135deg, var(--police) 0%, #14213d 100%);
+            box-shadow: 0 4px 15px rgba(58, 86, 212, 0.2);
+        }
+        
+        /* Authentication Section */
+        .auth-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+        
+        .auth-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            display: flex;
+        }
+        
+        .auth-visual {
+            flex: 1;
+            background: linear-gradient(135deg, #4361ee 0%, #7209b7 100%);
+            padding: 40px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .auth-visual h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .auth-visual p {
+            margin-bottom: 30px;
+        }
+        
+        .id-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .id-option {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .security-features {
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .auth-form {
+            flex: 1;
+            padding: 40px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .auth-form h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        .file-upload {
+            border: 2px dashed #cbd5e1;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+        
+        .file-upload i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .file-upload p {
+            color: var(--gray);
+        }
+        
+        .file-upload input {
+            display: none;
+        }
+        
+        .form-footer {
+            margin-top: 30px;
+        }
+        
+        .form-footer p {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--gray);
+            text-align: center;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .auth-tab {
+            padding: 15px 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .auth-tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .auth-content {
+            display: none;
+        }
+        
+        .auth-content.active {
+            display: block;
+        }
+        
+        /* Tourist Dashboard */
+        .tourist-dashboard {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            display: none;
+        }
+        
+        .dashboard-header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .welcome-message h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            background: var(--gradient);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .stat-icon.safety {
+            background: var(--success);
+        }
+        
+        .stat-icon.tracking {
+            background: var(--primary);
+        }
+        
+        .stat-icon.alerts {
+            background: var(--warning);
+        }
+        
+        .stat-icon.emergency {
+            background: var(--danger);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .dashboard-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .action-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .action-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .action-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .recent-activities {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .activity-list {
+            list-style: none;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+        
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .activity-icon.success {
+            background: var(--success);
+        }
+        
+        .activity-icon.warning {
+            background: var(--warning);
+        }
+        
+        .activity-icon.info {
+            background: var(--primary);
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-time {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+        
+        /* Police Dashboard */
+        .police-dashboard {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f0f5ff 0%, #e6eeff 100%);
+            display: none;
+        }
+        
+        .police-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .police-header {
+            background: linear-gradient(135deg, var(--police) 0%, #14213d 100%);
+            padding: 30px;
+            color: white;
+            text-align: center;
+        }
+        
+        .police-content {
+            padding: 40px;
+        }
+        
+        .police-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .police-stat {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .police-stat:hover {
+            transform: translateY(-5px);
+        }
+        
+        .police-stat .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .police-stat .stat-label {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .tourist-map {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            height: 400px;
+        }
+        
+        .alert-list {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            height: 400px;
+            overflow-y: auto;
+        }
+        
+        .alert-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--danger);
+        }
+        
+        .alert-item h4 {
+            margin-bottom: 5px;
+        }
+        
+        .alert-item p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .tourist-table {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-safe {
+            background: rgba(76, 201, 240, 0.2);
+            color: var(--success);
+        }
+        
+        .status-warning {
+            background: rgba(249, 199, 79, 0.2);
+            color: var(--warning);
+        }
+        
+        .status-danger {
+            background: rgba(249, 65, 68, 0.2);
+            color: var(--danger);
+        }
+        
+        /* Digital ID Section */
+        .digital-id {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            display: none;
+        }
+        
+        .id-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .id-header {
+            background: var(--gradient);
+            padding: 30px;
+            color: white;
+            text-align: center;
+        }
+        
+        .id-content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .id-qr {
+            width: 180px;
+            height: 180px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+            border: 2px dashed var(--primary);
+        }
+        
+        .id-details {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .id-field {
+            margin-bottom: 15px;
+        }
+        
+        .id-field label {
+            font-weight: 600;
+            color: var(--gray);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .id-field .value {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .id-field .tourist-id {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 2px;
+        }
+        
+        .id-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        /* Blockchain ID Section */
+        .blockchain-id {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f0fff4 0%, #e6fffa 100%);
+            display: none;
+        }
+        
+        .blockchain-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .blockchain-header {
+            background: linear-gradient(135deg, var(--blockchain) 0%, #00a884 100%);
+            padding: 30px;
+            color: white;
+            text-align: center;
+        }
+        
+        .blockchain-content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .blockchain-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .blockchain-node {
+            width: 80px;
+            height: 80px;
+            background: var(--blockchain);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            position: relative;
+        }
+        
+        .blockchain-node:not(:last-child):after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -15px;
+            width: 30px;
+            height: 3px;
+            background: var(--blockchain);
+        }
+        
+        .blockchain-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-top: 30px;
+        }
+        
+        .blockchain-feature {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .blockchain-feature i {
+            font-size: 2rem;
+            color: var(--blockchain);
+            margin-bottom: 15px;
+        }
+        
+        /* AI Detection Section */
+        .ai-detection {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            display: none;
+        }
+        
+        .ai-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .ai-header {
+            background: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%);
+            padding: 30px;
+            color: white;
+            text-align: center;
+        }
+        
+        .ai-content {
+            padding: 40px;
+        }
+        
+        .ai-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .ai-feature {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .ai-feature i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .ai-visual {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .ai-chart {
+            height: 200px;
+            background: white;
+            border-radius: 10px;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80%;
+            background: linear-gradient(to top, rgba(76, 201, 240, 0.3) 0%, transparent 100%);
+            clip-path: polygon(0% 100%, 10% 80%, 20% 90%, 30% 70%, 40% 85%, 50% 60%, 60% 75%, 70% 50%, 80% 65%, 90% 40%, 100% 55%);
+        }
+        
+        .anomaly-point {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: var(--danger);
+            border-radius: 50%;
+            top: 40%;
+            left: 70%;
+            animation: pulse 2s infinite;
+        }
+        
+        /* IoT Integration Section */
+        .iot-integration {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+            display: none;
+        }
+        
+        .iot-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .iot-header {
+            background: linear-gradient(135deg, var(--iot) 0%, #ff4500 100%);
+            padding: 30px;
+            color: white;
+            text-align: center;
+        }
+        
+        .iot-content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .iot-devices {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .iot-device {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            width: 200px;
+        }
+        
+        .iot-device i {
+            font-size: 3rem;
+            color: var(--iot);
+            margin-bottom: 15px;
+        }
+        
+        .iot-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-top: 30px;
+        }
+        
+        /* Live Tracking Section */
+        .live-tracking {
+            padding: 100px 0;
+            background-color: white;
+            display: none;
+        }
+        
+        .tracking-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        
+        .tracking-map {
+            flex: 1;
+            height: 500px;
+            background: #eef2ff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .map-container {
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1080&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+        }
+        
+        .user-marker {
+            position: absolute;
+            top: 40%;
+            left: 45%;
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            border: 3px solid white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.5);
+            animation: pulse 2s infinite;
+        }
+        
+        .safe-zone {
+            position: absolute;
+            top: 30%;
+            left: 35%;
+            width: 200px;
+            height: 200px;
+            border: 2px dashed var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .safe-zone::before {
+            content: 'Safe Zone';
+            position: absolute;
+            bottom: -30px;
+            color: var(--success);
+            font-weight: 600;
+        }
+        
+        .danger-zone {
+            position: absolute;
+            top: 60%;
+            left: 60%;
+            width: 150px;
+            height: 150px;
+            border: 2px dashed var(--danger);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: dangerPulse 2s infinite;
+        }
+        
+        .danger-zone::before {
+            content: 'Danger Zone';
+            position: absolute;
+            bottom: -30px;
+            color: var(--danger);
+            font-weight: 600;
+        }
+        
+        .tracking-info {
+            flex: 1;
+        }
+        
+        .tracking-card {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--success);
+        }
+        
+        .tracking-card h3 {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: var(--success);
+        }
+        
+        .tracking-card h3 i {
+            margin-right: 15px;
+        }
+        
+        .tracking-card.danger {
+            border-left: 5px solid var(--danger);
+        }
+        
+        .tracking-card.danger h3 {
+            color: var(--danger);
+        }
+        
+        .location-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .location-detail {
+            text-align: center;
+        }
+        
+        .location-detail .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .location-detail .label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Danger Alert Section */
+        .danger-alert {
+            padding: 80px 0;
+            background-color: white;
+            display: none;
+        }
+        
+        .alert-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        
+        .alert-visual {
+            flex: 1;
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(249, 65, 68, 0.1);
+            text-align: center;
+        }
+        
+        .alert-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(249, 65, 68, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        
+        .alert-icon i {
+            font-size: 50px;
+            color: var(--danger);
+            animation: pulse 2s infinite;
+        }
+        
+        .alert-text {
+            flex: 1;
+        }
+        
+        .alert-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--danger);
+        }
+        
+        .alert-features {
+            list-style: none;
+            margin: 30px 0;
+        }
+        
+        .alert-features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .alert-features i {
+            width: 30px;
+            height: 30px;
+            background: rgba(249, 65, 68, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--danger);
+        }
+        
+        /* Emergency Response Section */
+        .emergency {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            display: none;
+        }
+        
+        .emergency::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,128L48,117.3C96,107,192,85,288,112C384,139,480,213,576,224C672,235,768,181,864,160C960,139,1056,149,1152,165.3C1248,181,1344,203,1392,213.3L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center bottom;
+        }
+        
+        .emergency-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .emergency-text {
+            flex: 1;
+            padding-right: 40px;
+        }
+        
+        .emergency-text h2 {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+        }
+        
+        .response-time {
+            display: flex;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .response-stat {
+            text-align: center;
+        }
+        
+        .response-stat .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .response-stat .label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .emergency-visual {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .response-flow {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 30px 0;
+        }
+        
+        .response-step {
+            text-align: center;
+            width: 100px;
+        }
+        
+        .response-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+        }
+        
+        .response-step p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .response-arrow {
+            font-size: 1.5rem;
+            opacity: 0.5;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+            display: none;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-column a i {
+            margin-right: 10px;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            color: white;
+        }
+        
+        .social-links a:hover {
+            background: var(--gradient);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(67, 97, 238, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(67, 97, 238, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(67, 97, 238, 0); }
+        }
+        
+        @keyframes dangerPulse {
+            0% { box-shadow: 0 0 0 0 rgba(249, 65, 68, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(249, 65, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(249, 65, 68, 0); }
+        }
+        
+        /* Alert Modal */
+        .alert-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            display: none;
+        }
+        
+        .alert-modal h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--danger);
+        }
+        
+        .alert-modal p {
+            margin-bottom: 30px;
+            color: var(--gray);
+        }
+        
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            display: none;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .auth-container, .alert-content, .tracking-content, .emergency-content {
+                flex-direction: column;
+            }
+            
+            .auth-visual, .alert-text, .emergency-text {
+                padding-right: 0;
+                margin-bottom: 40px;
+                text-align: center;
+            }
+            
+            .response-time {
+                justify-content: center;
+            }
+            
+            .response-flow {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+            
+            .response-arrow {
+                display: none;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .id-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .location-details {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .id-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .id-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header id="mainHeader">
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>Smart Tourist</span>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <!-- Navigation links will be populated by JavaScript after login -->
+                </ul>
+                <div class="language-selector">
+                    <select id="languageSelect" onchange="changeLanguage()">
+                        <option value="en">English</option>
+                        <option value="hi">Hindi</option>
+                        <option value="ta">Tamil</option>
+                        <option value="te">Telugu</option>
+                        <option value="bn">Bengali</option>
+                        <option value="mr">Marathi</option>
+                        <option value="gu">Gujarati</option>
+                        <option value="kn">Kannada</option>
+                        <option value="ml">Malayalam</option>
+                        <option value="pa">Punjabi</option>
+                    </select>
+                </div>
+                <a href="#auth" class="btn" id="authButton">Tourist Login <i class="fas fa-arrow-right"></i></a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Authentication Section -->
+    <section class="auth-section" id="auth">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-visual">
+                    <h2>Smart Tourist Safety System</h2>
+                    <p>Your safety is our priority. Register or login to access advanced safety features including real-time tracking, danger alerts, and emergency response.</p>
+                    <div class="id-options">
+                        <span class="id-option">Aadhar Card</span>
+                        <span class="id-option">Passport</span>
+                        <span class="id-option">Driver's License</span>
+                        <span class="id-option">Voter ID</span>
+                        <span class="id-option">PAN Card</span>
+                    </div>
+                    <div class="security-features">
+                        <h4><i class="fas fa-shield-alt"></i> Security Guaranteed</h4>
+                        <p>Your identification data is encrypted and stored securely following government guidelines.</p>
+                    </div>
+                </div>
+                <div class="auth-form">
+                    <div class="auth-tabs">
+                        <div class="auth-tab active" onclick="switchTab('login')">Login</div>
+                        <div class="auth-tab" onclick="switchTab('signup')">Sign Up</div>
+                        <div class="auth-tab" onclick="switchTab('police')">Police Login</div>
+                    </div>
+                    
+                    <!-- Login Form -->
+                    <div class="auth-content active" id="loginContent">
+                        <h2>Login to Your Account</h2>
+                        <form id="loginForm">
+                            <div class="form-group">
+                                <label for="loginEmail">Email Address</label>
+                                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="loginPassword">Password</label>
+                                <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%;">Login <i class="fas fa-arrow-right"></i></button>
+                            <div class="form-footer">
+                                <p>Don't have an account? <a href="#" onclick="switchTab('signup')">Sign up here</a></p>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Signup Form -->
+                    <div class="auth-content" id="signupContent">
+                        <h2>Create Your Tourist Account</h2>
+                        <form id="signupForm">
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" placeholder="Enter your email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" placeholder="Enter your phone number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="nationality">Nationality</label>
+                                <input type="text" id="nationality" placeholder="Enter your nationality" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="travelType">Travel Type</label>
+                                <select id="travelType" required>
+                                    <option value="">Select Travel Type</option>
+                                    <option value="solo">Solo Traveler</option>
+                                    <option value="family">Traveling with Family</option>
+                                    <option value="group">Group Travel</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="tripDays">Number of Days for Trip</label>
+                                <input type="number" id="tripDays" placeholder="Enter number of days" min="1" max="365" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="idType">ID Type</label>
+                                <select id="idType" required>
+                                    <option value="">Select ID Type</option>
+                                    <option value="aadhar">Aadhar Card</option>
+                                    <option value="passport">Passport</option>
+                                    <option value="driving">Driver's License</option>
+                                    <option value="voter">Voter ID</option>
+                                    <option value="pan">PAN Card</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="idNumber">ID Number</label>
+                                <input type="text" id="idNumber" placeholder="Enter your ID number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="idUpload">Upload ID (Front & Back)</label>
+                                <div class="file-upload" onclick="document.getElementById('idFile').click()">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Click to upload your ID document</p>
+                                    <input type="file" id="idFile" accept="image/*">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Create Password</label>
+                                <input type="password" id="password" placeholder="Create a strong password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm Password</label>
+                                <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                            </div>
+                            <button type="submit" class="btn" style="width: 100%;">Create Account <i class="fas fa-arrow-right"></i></button>
+                            <div class="form-footer">
+                                <p>By registering, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></p>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Police Login Form -->
+                    <div class="auth-content" id="policeContent">
+                        <h2>Police & Authority Login</h2>
+                        <form id="policeLoginForm">
+                            <div class="form-group">
+                                <label for="policeId">Police ID</label>
+                                <input type="text" id="policeId" placeholder="Enter your Police ID" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="policePassword">Password</label>
+                                <input type="password" id="policePassword" placeholder="Enter your password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="station">Police Station</label>
+                                <select id="station" required>
+                                    <option value="">Select Police Station</option>
+                                    <option value="northeast">Northeast Regional HQ</option>
+                                    <option value="delhi">Delhi Tourism Police</option>
+                                    <option value="mumbai">Mumbai Tourist Security</option>
+                                    <option value="kolkata">Kolkata Tourism Unit</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-police" style="width: 100%;">Police Login <i class="fas fa-shield-alt"></i></button>
+                            <div class="form-footer">
+                                <p>For authorized personnel only. Unauthorized access is prohibited.</p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tourist Dashboard -->
+    <section class="tourist-dashboard" id="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <div class="welcome-message">
+                    <h2>Welcome back, <span id="userDisplayName">Rahul Sharma</span>!</h2>
+                    <p>Your current safety status is <strong style="color: var(--success);">Active</strong>. Tourist ID: <strong id="dashboardTouristId">ST-5X8A2B9C</strong></p>
+                    <p>Trip Duration: <strong id="tripDuration">7 days</strong> | Days Remaining: <strong id="daysRemaining">5 days</strong></p>
+                </div>
+                <div class="dashboard-actions">
+                    <button class="btn btn-accent" onclick="showAlert()"><i class="fas fa-bell"></i> Test Alert</button>
+                    <button class="btn btn-success" onclick="startTracking()"><i class="fas fa-map-marker-alt"></i> Start Tracking</button>
+                </div>
+            </div>
+            
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon safety">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="stat-value">82</div>
+                    <div class="stat-label">Safety Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon tracking">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="stat-value">Active</div>
+                    <div class="stat-label">Tracking Status</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon alerts">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="stat-value">2</div>
+                    <div class="stat-label">Active Alerts</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon emergency">
+                        <i class="fas fa-ambulance"></i>
+                    </div>
+                    <div class="stat-value">Ready</div>
+                    <div class="stat-label">Emergency Response</div>
+                </div>
+            </div>
+            
+            <div class="dashboard-actions">
+                <div class="action-card" onclick="showSection('digital-id')">
+                    <i class="fas fa-id-card"></i>
+                    <h3>Digital ID</h3>
+                    <p>View your secure tourist identification</p>
+                </div>
+                <div class="action-card" onclick="showSection('blockchain-id')">
+                    <i class="fas fa-link"></i>
+                    <h3>Blockchain ID</h3>
+                    <p>Tamper-proof identity verification</p>
+                </div>
+                <div class="action-card" onclick="showSection('ai-detection')">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Detection</h3>
+                    <p>Anomaly detection and behavior analysis</p>
+                </div>
+                <div class="action-card" onclick="showSection('iot-integration')">
+                    <i class="fas fa-wifi"></i>
+                    <h3>IoT Integration</h3>
+                    <p>Smart devices for enhanced safety</p>
+                </div>
+            </div>
+            
+            <div class="recent-activities">
+                <h3>Recent Activities</h3>
+                <ul class="activity-list">
+                    <li class="activity-item">
+                        <div class="activity-icon success">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Safety Check Completed</h4>
+                            <p>Your location has been verified as safe</p>
+                        </div>
+                        <div class="activity-time">10 min ago</div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Proximity Alert</h4>
+                            <p>You are 200m from a restricted area</p>
+                        </div>
+                        <div class="activity-time">25 min ago</div>
+                    </li>
+                    <li class="activity-item">
+                        <div class="activity-icon info">
+                            <i class="fas fa-info-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h4>Digital ID Generated</h4>
+                            <p>Your tourist ID has been created successfully</p>
+                        </div>
+                        <div class="activity-time">1 hour ago</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Police Dashboard -->
+    <section class="police-dashboard" id="police-dashboard">
+        <div class="container">
+            <div class="police-container">
+                <div class="police-header">
+                    <h3><i class="fas fa-shield-alt"></i> Police & Tourism Department Dashboard</h3>
+                    <p>Real-time monitoring and management system for authorities</p>
+                </div>
+                <div class="police-content">
+                    <div class="police-stats">
+                        <div class="police-stat">
+                            <div class="stat-value">1,247</div>
+                            <div class="stat-label">Active Tourists</div>
+                        </div>
+                        <div class="police-stat">
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Active Alerts</div>
+                        </div>
+                        <div class="police-stat">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Emergency Responses</div>
+                        </div>
+                        <div class="police-stat">
+                            <div class="stat-value">98.2%</div>
+                            <div class="stat-label">Safety Score Average</div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="tourist-map">
+                            <h4>Tourist Heat Map</h4>
+                            <p>Visual representation of tourist concentrations and alert zones</p>
+                            <div style="width: 100%; height: 300px; background: #eef2ff; border-radius: 10px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-map" style="font-size: 3rem; color: #4361ee;"></i>
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
+                                    <p>Interactive Map Visualization</p>
+                                    <small>Red zones indicate high-risk areas</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="alert-list">
+                            <h4>Recent Alerts</h4>
+                            <div class="alert-item">
+                                <h5>ST-5X8A2B9C - Rahul Sharma</h5>
+                                <p>Entered danger zone near Mountain Trail</p>
+                                <small>2 minutes ago</small>
+                            </div>
+                            <div class="alert-item">
+                                <h5>ST-3Y7B1C8D - Priya Patel</h5>
+                                <p>Prolonged inactivity detected at Hotel Grand</p>
+                                <small>15 minutes ago</small>
+                            </div>
+                            <div class="alert-item">
+                                <h5>ST-9Z2A4B6C - Amit Kumar</h5>
+                                <p>Route deviation detected from planned itinerary</p>
+                                <small>45 minutes ago</small>
+                            </div>
+                            <div class="alert-item">
+                                <h5>ST-2X5B8C1D - Sneha Reddy</h5>
+                                <p>Emergency button activated - Location sent to patrol</p>
+                                <small>1 hour ago</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tourist-table">
+                        <h4>Active Tourist Monitoring</h4>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tourist ID</th>
+                                    <th>Name</th>
+                                    <th>Location</th>
+                                    <th>Safety Score</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>ST-5X8A2B9C</td>
+                                    <td>Rahul Sharma</td>
+                                    <td>Tourist Plaza</td>
+                                    <td>82</td>
+                                    <td><span class="status-badge status-safe">Safe</span></td>
+                                    <td><button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.8rem;">View Details</button></td>
+                                </tr>
+                                <tr>
+                                    <td>ST-3Y7B1C8D</td>
+                                    <td>Priya Patel</td>
+                                    <td>Hotel Grand</td>
+                                    <td>65</td>
+                                    <td><span class="status-badge status-warning">Warning</span></td>
+                                    <td><button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.8rem;">View Details</button></td>
+                                </tr>
+                                <tr>
+                                    <td>ST-9Z2A4B6C</td>
+                                    <td>Amit Kumar</td>
+                                    <td>Mountain Trail</td>
+                                    <td>45</td>
+                                    <td><span class="status-badge status-danger">Danger</span></td>
+                                    <td><button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.8rem;">View Details</button></td>
+                                </tr>
+                                <tr>
+                                    <td>ST-2X5B8C1D</td>
+                                    <td>Sneha Reddy</td>
+                                    <td>Beach Resort</td>
+                                    <td>78</td>
+                                    <td><span class="status-badge status-safe">Safe</span></td>
+                                    <td><button class="btn btn-outline" style="padding: 5px 10px; font-size: 0.8rem;">View Details</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="id-actions" style="justify-content: center; margin-top: 30px;">
+                        <button class="btn btn-police" onclick="generateEFIR()"><i class="fas fa-file-contract"></i> Generate E-FIR</button>
+                        <button class="btn btn-accent" onclick="dispatchPatrol()"><i class="fas fa-truck"></i> Dispatch Patrol</button>
+                        <button class="btn btn-success" onclick="viewAnalytics()"><i class="fas fa-chart-bar"></i> View Analytics</button>
